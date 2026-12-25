@@ -1,8 +1,7 @@
-import org.gradle.api.tasks.StopExecutionException
-
 // Copyright 2026, mochi-compose contributors
 // SPDX-License-Identifier: Apache-2.0
 
+import org.gradle.api.tasks.StopExecutionException
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
