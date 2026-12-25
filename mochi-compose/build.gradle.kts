@@ -10,10 +10,6 @@ plugins {
     alias(libs.plugins.maven.publish)
 }
 
-tasks.configureEach {
-    if (name.endsWith("AarMetadata")) enabled = false
-}
-
 android {
     namespace = "ui.feice.mochi"
     compileSdk = 36

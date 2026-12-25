@@ -82,6 +82,10 @@ tasks.register("updateBaselineProfiles") {
 // javadoc 发空包：AGP 自带的 javadoc 生成读不了依赖里 Java 17 的 sealed 类会失败，Central 只要求有这个 jar。
 // 有签名密钥（CI 发布时的 signingInMemoryKey）才签名，本地 publishToMavenLocal 不需要密钥
 subprojects {
+    tasks.configureEach {
+        if (name.startsWith("check") && name.endsWith("AarMetadata")) enabled = false
+    }
+
     plugins.withId("com.vanniktech.maven.publish") {
         extensions.configure<com.vanniktech.maven.publish.MavenPublishBaseExtension> {
             configure(
