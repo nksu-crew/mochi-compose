@@ -1,0 +1,11 @@
+before_install:
+  - |
+    set -e
+    SDKMANAGER=""
+    for p in "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager; do
+      if [ -x "$p" ]; then SDKMANAGER="$p"; break; fi
+    done
+    if [ -z "$SDKMANAGER" ]; then SDKMANAGER=$(command -v sdkmanager || find /home/jitpack /usr/local /opt -name sdkmanager -type f 2>/dev/null | head -1); fi
+    echo "sdkmanager=$SDKMANAGER"
+    yes | "$SDKMANAGER" --licenses >/dev/null || true
+    yes | "$SDKMANAGER" "platforms;android-37" >/dev/null
