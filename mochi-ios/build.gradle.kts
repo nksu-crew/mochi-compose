@@ -11,7 +11,7 @@ plugins {
 
 android {
     namespace = "ui.feice.mochi.ios"
-    compileSdk = 37
+    compileSdk = 36
     defaultConfig { minSdk = 23 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
